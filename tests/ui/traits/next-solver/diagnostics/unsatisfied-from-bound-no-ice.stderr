@@ -1,0 +1,28 @@
+error[E0277]: the trait bound `Bar<T>: From<()>` is not satisfied
+  --> $DIR/unsatisfied-from-bound-no-ice.rs:17:6
+   |
+LL |     <Bar<T> as From<()>>::from;
+   |      ^^^^^^ unsatisfied trait bound
+   |
+help: the trait `Foo` is not implemented for `Bar<T>`
+  --> $DIR/unsatisfied-from-bound-no-ice.rs:5:1
+   |
+LL | struct Bar<T>(T);
+   | ^^^^^^^^^^^^^
+help: this trait has no implementations, consider adding one
+  --> $DIR/unsatisfied-from-bound-no-ice.rs:3:1
+   |
+LL | trait Foo {}
+   | ^^^^^^^^^
+note: required for `Bar<T>` to implement `From<()>`
+  --> $DIR/unsatisfied-from-bound-no-ice.rs:7:9
+   |
+LL | impl<T> From<()> for Bar<T>
+   |         ^^^^^^^^     ^^^^^^
+LL | where
+LL |     Bar<T>: Foo,
+   |             --- unsatisfied trait bound introduced here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.

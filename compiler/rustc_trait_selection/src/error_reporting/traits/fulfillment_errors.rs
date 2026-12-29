@@ -352,8 +352,7 @@ impl<'a, 'tcx> TypeErrCtxt<'a, 'tcx> {
                                 || self.tcx.is_diagnostic_item(sym::TryFrom, leaf_trait_def_id))
                             && let Some(trait_ref) =
                                 leaf_trait_predicate.no_bound_vars().map(|pred| pred.trait_ref)
-                            && let Some(found_ty) =
-                                trait_ref.args.get(1).and_then(|arg| arg.as_type())
+                            && let found_ty = trait_ref.args.type_at(1)
                             && let Some(ty) =
                                 main_trait_predicate.no_bound_vars().map(|pred| pred.self_ty())
                             && let Some(cast_ty) =
